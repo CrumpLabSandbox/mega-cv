@@ -8,6 +8,7 @@
 // moved so it can let go of it, all copies share one send budget, the relay address is fixed here, and a room
 // saved in a patch is not rejoined until asked.
 import { register, SEL, TEXT, BTN, ports } from '../defs.js';
+import { countEvent } from '../visits.js';
 import './invisible-hands.js'; // vendored, unchanged; sets globalThis.InvisibleHands
 
 const RELAY = 'wss://invisible-hands.samuelling.workers.dev'; // given explicitly, so a ?relay= in a link is ignored
@@ -27,7 +28,7 @@ function link() {
   // say every value again only when someone new arrives or the link comes back, not each time a peer re-describes itself
   const redraw = () => insts.forEach(i => i.impl.redraw?.());
   const again = () => insts.forEach(i => i.impl.resend());
-  hands.on('status', st => { if (st === 'on') { seen = new Set(); again(); } redraw(); });
+  hands.on('status', st => { if (st === 'on') { seen = new Set(); again(); countEvent('hands-room'); } redraw(); });
   hands.on('peers', list => {
     const ids = new Set(list.map(q => q.id));
     if (!(seen instanceof Set) || [...ids].some(x => !seen.has(x))) again();

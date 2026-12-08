@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15171d">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<title>MEGA·CV — visits</title>
+<style>
+  :root { --bg: #0b0c10; --panel: #15171d; --line: #2a2e39; --text: #d7dbe3; --dim: #7d8594; --a: #ffb400; --v: #00e5ff;
+    font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+  a { color: var(--v); }
+  h1 { font-size: 26px; letter-spacing: .14em; margin: 0; } h1 b { color: var(--a); }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 34px 0 10px; font-weight: 600; }
+  .dim { color: var(--dim); } .note { font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+  .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .tile b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; color: var(--a); line-height: 1.2; }
+  .tile span { font-size: 12px; color: var(--dim); }
+  .chart { display: flex; align-items: flex-end; gap: 4px; height: 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 12px 6px; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+  .bar i { display: block; width: 100%; background: var(--v); border-radius: 3px 3px 0 0; min-height: 1px; }
+  .bar em { font-style: normal; font-size: 10px; color: var(--dim); margin-top: 4px; white-space: nowrap; }
+  .bar u { text-decoration: none; font-size: 10px; color: var(--text); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 12px; text-align: right; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 600; border-top: 0; }
+  th:first-child, td:first-child { text-align: left; }
+  #msg { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-top: 22px; }
+  #msg ol { margin: 8px 0 0; padding-left: 20px; } #msg code { color: var(--a); }
+  @media (max-width: 560px) { .tiles { grid-template-columns: repeat(2, 1fr); } .bar u { display: none; } .bar:nth-child(even) em { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>MEGA<b>·CV</b></h1>
+    <span class="dim">visits</span>
+    <span style="flex:1"></span>
+    <a href="./">&larr; back to the synth</a>
+  </div>
+
+  <div id="msg" hidden></div>
+
+  <div id="stats" hidden>
+    <div class="tiles" id="tiles"></div>
+    <h2>Visits a day, last 14 days</h2>
+    <div class="chart" id="chart"></div>
+    <h2>What people did</h2>
+    <table id="events"></table>
+    <p class="note" id="foot"></p>
+  </div>
+</main>
+<script type="module" src="js/stats.js"></script>
+</body>
+</html>

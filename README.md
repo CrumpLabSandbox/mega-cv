@@ -151,6 +151,20 @@ and `pulse` and publish outputs such as `depth` and `dwell`.
 
 `js/net/invisible-hands.js` is Sam's library, copied unchanged from commit `80b2928` of that repository.
 
+## Visit stats
+
+`stats.html` shows how many visits the site gets and how often a few things happen in the synth (started, preset
+loaded, assistant opened, immersive, recording, Invisible Hands room joined, live web page shown).
+
+- Counting goes through [GoatCounter](https://www.goatcounter.com), a cookie-free counter. It is off until a site
+  code is put in `GOAT` at the top of `js/visits.js`. The stats page reads GoatCounter's public per-path counters,
+  so "Allow adding visitor counts on your website" must be switched on in the GoatCounter site settings. No key is used.
+- No GoatCounter script is loaded. Each count is one small request carrying a fixed page or event name, the page
+  title, the referring site's host name and the screen width. The query string (which can hold a room code) is never
+  sent. GoatCounter sees the visitor's IP address, as any site does. Each action is counted at most once a visit.
+- Nothing is counted on localhost, inside a frame, or for browsers that send Do Not Track or Global Privacy Control.
+- `stats.html?demo` shows the page with sample numbers.
+
 ## World 3D and immersive mode
 
 **World 3D** is a video module that renders a 3D scene from its two video inputs: input *Splats* is sampled by a cloud of
@@ -178,6 +192,7 @@ Press **Immersive** to go inside (a World 3D module is added and wired in front 
 | `js/video/web.js` | Web Page source: fetch, inline, render to texture; live pages in a sandboxed frame |
 | `js/video/world.js` | World 3D renderer and immersive mode |
 | `js/pencil.js` | Pencil notebook loader, the Pencil video source and the Pencil Tracer oscillator |
+| `js/visits.js`, `js/stats.js`, `stats.html` | Visit counting through GoatCounter, and the stats page that reads it back |
 | `js/net/hands.js` | Invisible Hands module: room link, CV sends and receives |
 | `js/net/invisible-hands.js` | Invisible Hands protocol library (Sam Ling's, vendored unchanged) |
 | `server.mjs` | Local static server + page proxy |

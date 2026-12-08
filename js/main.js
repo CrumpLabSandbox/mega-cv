@@ -10,6 +10,7 @@ import { Rack, buildMenu } from './ui.js';
 import { Matrix } from './matrix.js';
 import { presets } from './presets.js';
 import { initAssistant } from './assistant.js';
+import { countPage, countEvent } from './visits.js';
 
 const $ = id => document.getElementById(id);
 const STORE = 'mega-cv.patch';
@@ -52,7 +53,7 @@ async function boot() {
     const g = groups[p.group] || (groups[p.group] = sel.appendChild(Object.assign(document.createElement('optgroup'), { label: p.group })));
     g.append(new Option(p.name, i));
   });
-  sel.onchange = () => { if (sel.value !== '') load(presets[+sel.value]); sel.value = ''; };
+  sel.onchange = () => { if (sel.value !== '') { load(presets[+sel.value]); countEvent('preset'); } sel.value = ''; };
 
   $('save').onclick = () => {
     const a = document.createElement('a');
@@ -100,7 +101,7 @@ async function boot() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })); a.download = 'mega-cv.webm'; a.click();
     };
-    rec.start(); $('rec').classList.add('on');
+    rec.start(); $('rec').classList.add('on'); countEvent('record');
   };
 
   const seg = (id, fn) => $(id).addEventListener('click', e => {
@@ -128,6 +129,9 @@ async function boot() {
   };
   requestAnimationFrame(frame);
   const assistant = initAssistant({ patch, load });
+  $('assistant').addEventListener('click', () => countEvent('assistant'));
+  $('immersive').addEventListener('click', () => countEvent('immersive'));
+  countEvent('start');
   window.megacv = { ac, patch, video, registry, presets, load, assistant }; // handy in the console
 }
 
@@ -139,3 +143,5 @@ $('go').onclick = async () => {
 if ($('build').textContent.includes('__')) $('build').textContent = 'local build';
 const count = d => [...registry.values()].filter(x => x.domain === d).length;
 $('counts').textContent = `${count('a')} audio modules · ${count('v')} video modules`;
+
+countPage();

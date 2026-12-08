@@ -9,6 +9,7 @@
 // Other sites cannot be read from the browser directly (CORS), so requests go through the
 // same-origin /proxy endpoint of server.mjs. Without it only CORS-enabled URLs work.
 import { handsRoom } from '../net/hands.js';
+import { countEvent } from '../visits.js';
 
 const W = 1280, VH = 720, MAXP = 8;
 
@@ -211,7 +212,7 @@ export async function loadWeb(inst, eng, impl) {
     }
     const html = await r.text();
     if (!live()) return;
-    if (+inst.params.mode === 2) { startLive(inst, impl, html, final, token); say(inst, 'Starting the live page…'); return; }
+    if (+inst.params.mode === 2) { startLive(inst, impl, html, final, token); countEvent('live-page'); say(inst, 'Starting the live page…'); return; }
     const doc = new DOMParser().parseFromString(html, 'text/html');
     impl.images = collectImages(doc, final);
     if (+inst.params.mode === 1) { say(inst, impl.images.length ? `${impl.images.length} images found` : 'No images found on this page'); return; }
